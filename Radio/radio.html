@@ -1,0 +1,16 @@
+<audio id="player" controls autoplay></audio>
+<script>
+const playlist = [
+  "https://pixeldrain.com/api/file/Ky2BYL8M",
+  "https://pixeldrain.com/api/file/AoLT92qa",
+  "https://pixeldrain.com/api/file/UL7s8eMb"
+];
+let index = 0;
+const player = document.getElementById("player");
+player.src = playlist[index];
+player.addEventListener("ended", () => {
+  index = (index + 1) % playlist.length;
+  player.src = playlist[index];
+  player.play();
+});
+</script>
